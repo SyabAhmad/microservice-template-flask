@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: microservice-template-flask
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: microservice-template-flask
+  template:
+    metadata:
+      labels:
+        app: microservice-template-flask
+    spec:
+      containers:
+        - name: microservice-template-flask
+          image: microservice-template-flask:latest
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: microservice-template-flask-config
