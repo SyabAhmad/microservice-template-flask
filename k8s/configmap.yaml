@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: user-service-config
+  name: microservice-template-flask-config
   labels:
-    app: user-service
+    app: microservice-template-flask
 data:
   DATABASE_URL: "sqlite:///db.sqlite3"
   REDIS_URL: "redis://localhost:6379/0"
